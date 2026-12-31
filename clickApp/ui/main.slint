@@ -6,6 +6,8 @@ export component MainWindow inherits Window {
 
     in-out property <int> counter: 0;
 
+    callback save_counter(int);
+
     Text {
         text: "Clicks: " + counter;
         x: 0px;
@@ -21,6 +23,7 @@ export component MainWindow inherits Window {
 
         clicked => {
             counter += 1;
+            save_counter(counter);
         }
     }
 
@@ -32,9 +35,11 @@ export component MainWindow inherits Window {
         clicked => {
             if(counter > 0){
                 counter -= 1;
+                save_counter(counter);
             }
             else{
                 counter = counter;
+                save_counter(counter);
             }         
         }
     }
@@ -46,6 +51,7 @@ export component MainWindow inherits Window {
 
         clicked => {
             counter = 0;
+            save_counter(counter);
         }
     }
 }
