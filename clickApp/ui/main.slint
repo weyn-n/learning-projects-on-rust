@@ -15,7 +15,7 @@ export component MainWindow inherits Window {
     }
 
     Button {
-        text: "Click me";
+        text: "+1";
         x: 150px;
         y: 100px;
 
@@ -25,9 +25,24 @@ export component MainWindow inherits Window {
     }
 
     Button {
-        text: "Reset";
+        text: "-1";
         x: 150px;
         y: 150px;
+
+        clicked => {
+            if(counter > 0){
+                counter -= 1;
+            }
+            else{
+                counter = counter;
+            }         
+        }
+    }
+
+    Button {
+        text: "Reset";
+        x: 150px;
+        y: 200px;
 
         clicked => {
             counter = 0;
