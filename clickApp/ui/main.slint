@@ -17,10 +17,20 @@ export component MainWindow inherits Window {
     Button {
         text: "Click me";
         x: 150px;
-        y: 130px;
+        y: 100px;
 
         clicked => {
             counter += 1;
+        }
+    }
+
+    Button {
+        text: "Reset";
+        x: 150px;
+        y: 150px;
+
+        clicked => {
+            counter = 0;
         }
     }
 }
