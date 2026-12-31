@@ -1,13 +1,26 @@
+import { Button } from "std-widgets.slint";
 export component MainWindow inherits Window {
     title: "Click App";
     width: 400px;
     height: 300px;
 
+    in-out property <int> counter: 0;
+
     Text {
-        text: "Hello";
+        text: "Clicks: " + counter;
         x: 0px;
         y: 50px;
         width: 100%;
         horizontal-alignment: center;
+    }
+
+    Button {
+        text: "Click me";
+        x: 150px;
+        y: 130px;
+
+        clicked => {
+            counter += 1;
+        }
     }
 }
